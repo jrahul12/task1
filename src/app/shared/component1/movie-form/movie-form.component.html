@@ -1,0 +1,42 @@
+<div class="card">
+    <div class="card-body">
+
+        <form #movieForm="ngForm" (ngSubmit)="onAdd()">
+
+            <div class="form-group">
+                <label for="movieName">Movie Name</label>
+                <input type="text" ngModel name="movieName" #movieName="ngModel" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="movieDescription">Movie Description</label>
+                <textarea ngModel name="movieDescription" #movieDescription="ngModel" required class="form-control">
+        </textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="movieImgUrl">Movie Image URL</label>
+                <input type="text" ngModel name="movieImgUrl" #movieImgUrl="ngModel" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="movieRating">Movie Rating</label>
+                <input type="number" ngModel name="movieRating" #movieRating="ngModel" required min="1" max="5"
+                    class="form-control">
+            </div>
+
+            <div class="form-group">
+                <button class="w-100" *ngIf="!isInEditMode" mat-raised-button color="primary">
+                    Add Movie
+                </button>
+
+                <button type="button" (click)="onUpdate()" class="w-100" *ngIf="isInEditMode" mat-raised-button
+                    color="accent">
+                    Update Movie
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

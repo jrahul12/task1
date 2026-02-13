@@ -1,0 +1,14 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <app-donation-form></app-donation-form>
+        </div>
+    </div>
+</div>
+<div class="container-fluid mt-5">
+    <div class="row">
+        <div class="col-md-3 mb-3" *ngFor="let donation of donationArr">
+            <app-donation-card [donation]="donation"></app-donation-card>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="card">
+    <div class="card-body">
+
+        <form #donationForm="ngForm" (ngSubmit)="onAdd()">
+
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" name="name" ngModel #name="ngModel" required class="form-control">
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="email">Email</label>
+                <input type="email" name="email" ngModel #email="ngModel" required class="form-control">
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="phone">Phone</label>
+                <input type="text" name="phone" ngModel #phone="ngModel" required minlength="10" maxlength="10"
+                    class="form-control">
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="amount">Donation Amount</label>
+                <input type="number" name="amount" ngModel #amount="ngModel" required min="1" class="form-control">
+            </div>
+
+            <div class="form-group mt-4">
+                <button *ngIf="!isInEditMode" class="w-100" mat-raised-button color="primary">
+                    Add Donate
+                </button>
+                <button (click)="onUpdate()" *ngIf="isInEditMode" class="w-100" mat-raised-button color="accent">
+                    Update Donate
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

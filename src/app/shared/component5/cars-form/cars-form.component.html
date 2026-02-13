@@ -1,0 +1,38 @@
+<div class="card">
+    <div class="card-body">
+
+        <form #carsForm="ngForm" (ngSubmit)="onAdd()">
+
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" name="title" ngModel required class="form-control">
+            </div>
+
+            <div class="form-group mt-3">
+                <label>Price</label>
+                <input type="number" name="price" ngModel required class="form-control">
+            </div>
+
+            <div class="form-group mt-3">
+                <label>Year</label>
+                <input type="text" name="year" ngModel required class="form-control">
+            </div>
+
+            <div class="form-group mt-3">
+                <label>Image URL</label>
+                <input type="text" name="img" ngModel required class="form-control">
+            </div>
+
+            <div class="form-group mt-4">
+                <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">
+                    Add Cars
+                </button>
+                <button *ngIf="isInEditMode" type="button" (click)="onUpdate()" mat-raised-button color="accent" class="w-100">
+                    Update Cars
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

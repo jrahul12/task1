@@ -1,0 +1,25 @@
+<div class="movie-card">
+
+    <div class="img-wrapper">
+        <img [src]="movie.movieImgUrl" alt="movie image">
+    </div>
+
+    <div class="movie-info">
+        <h3>{{ movie.movieName }}</h3>
+        <p>ID: {{ movie.movieId }}</p>
+        <p>⭐ {{ movie.movieRating }}</p>
+    </div>
+
+    <div class="movie-overlay">
+        <p>{{ movie.movieDescription }}</p>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+        <button (click)="onEdit(movie)" mat-mini-fab color="primary" aria-label="Example icon button with a menu icon">
+            <mat-icon>edit</mat-icon>
+        </button>
+        <button (click)="onRemove(movie.movieId)" mat-mini-fab color="warn"
+            aria-label="Example icon button with a menu icon">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </div>
+</div>

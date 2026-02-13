@@ -1,0 +1,28 @@
+<table class="table table-responsive w-100 table-bordered">
+    <thead class="w-100">
+        <tr>
+            <th>Sr No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Class</th>
+            <th>city</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let std of stdArr;let i=index">
+            <th>{{i+1}}</th>
+            <th>{{std.name}}</th>
+            <th>{{std.email}}</th>
+            <th>{{std.class}}</th>
+            <th>{{std.city}}</th>
+            <th> <button (click)="onEdit(std)" mat-mini-fab color="primary" aria-label="Example icon button with a menu icon">
+                    <mat-icon>edit</mat-icon>
+                </button></th>
+            <th> <button (click)="onRemove(std.stdId)" mat-mini-fab color="warn" aria-label="Example icon button with a menu icon">
+                    <mat-icon>delete</mat-icon>
+                </button></th>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,30 @@
+<div class="donation-card">
+
+    <div class="donation-header">
+        <h3>{{ donation.name }}</h3>
+        <span class="amount">
+            ₹ {{ donation.amount }}
+        </span>
+    </div>
+
+    <div class="donation-body">
+        <p>
+            <i class="fa fa-envelope"></i>
+            {{ donation.email }}
+        </p>
+
+        <p>
+            <i class="fa fa-phone"></i>
+            {{ donation.phone }}
+        </p>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+        <button (click)="onEdit(donation)" mat-mini-fab color="primary" aria-label="Example icon button with a menu icon">
+            <mat-icon>edit</mat-icon>
+        </button> <button (click)="onRemove(donation.id)" mat-mini-fab color="warn" aria-label="Example icon button with a menu icon">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </div>
+
+</div>
