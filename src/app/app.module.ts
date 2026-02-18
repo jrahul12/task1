@@ -7,7 +7,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { StdDashboardComponent } from './shared/component/std-dashboard/std-dashboard.component';
 import { StdFormComponent } from './shared/component/std-form/std-form.component';
 import { StdCardComponent } from './shared/component/std-card/std-card.component';
-import { HttpClientModule } from "@angular/common/http";
+import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { FormsModule } from '@angular/forms';
@@ -26,6 +26,8 @@ import { CarsFormComponent } from './shared/component5/cars-form/cars-form.compo
 import { CarsCardComponent } from './shared/component5/cars-card/cars-card.component';
 import { MatDialogModule } from "@angular/material/dialog";
 import { ConfirmationComponent } from './shared/confirmation/confirmation.component';
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { AuthInterceptor } from './shared/services/auth.interceptor';
 
 @NgModule({
   declarations: [
@@ -56,9 +58,14 @@ import { ConfirmationComponent } from './shared/confirmation/confirmation.compon
     MatButtonModule,
     MatIconModule,
     FormsModule,
-    MatDialogModule
+    MatDialogModule,
+    MatProgressSpinnerModule
   ],
-  providers: [],
+  providers: [{
+    provide: HTTP_INTERCEPTORS,
+    useClass: AuthInterceptor,
+    multi: true
+  }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

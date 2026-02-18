@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 import Swal from 'sweetalert2';
 
 @Injectable({
@@ -17,5 +18,6 @@ export class SnackbarService {
     });
   }
 
+  loader$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false)
 
 }
